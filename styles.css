@@ -1329,8 +1329,10 @@ pre.bib-code {
 .section-head h2 { margin: 0 0 10px; }
 .section-head p { margin: 0; max-width: 720px; }
 
-/* TL;DR */
-.tldr { margin: 0 0 32px; font-size: 1.12rem; line-height: 1.7; }
+/* TL;DR band (right before the interactive demo) */
+.tldr-band { padding: 2px 0 12px; scroll-margin-top: 72px; }
+.tldr-eyebrow { margin-right: 8px; font-family: var(--sans, system-ui, sans-serif); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ours); }
+.tldr { margin: 0; font-size: 1.08rem; line-height: 1.62; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stat-val { font-size: 2.3rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stat-label { margin-top: 6px; font-size: 0.88rem; line-height: 1.45; }
@@ -1446,8 +1448,9 @@ body { background: #ffffff; color: var(--ink); }
 .section-head h2 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.005em; }
 .section-head p { margin: 0 auto; color: var(--ink-2); }
 
-.tldr { font-family: var(--serif); font-size: 1.22rem; text-align: center; color: var(--ink-2); }
+.tldr-band .tldr { font-family: var(--serif); font-size: 1.12rem; text-align: center; color: var(--ink-2); padding: 14px 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface-alt); border-radius: 10px; }
 .tldr strong { color: var(--ink); }
+.demo-head { margin: 0 auto 14px; text-align: center; padding-top: 6px; border-top: none; }
 .stats { gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .stat { text-align: center; padding: 22px 16px; }
 .stat + .stat { border-left: 1px solid var(--border); }

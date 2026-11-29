@@ -7,7 +7,7 @@
   <meta name="description" content="ELP lets an LLM agent search over executable loop programs for frozen transformers, improving quality-compute trade-offs across image, video, and text models without weight updates." />
   <link rel="icon" href="assets/figures/loop-dna.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://vibe-hust.github.io/elp_page/" />
-  <link rel="stylesheet" href="styles.css?v=20261129" />
+  <link rel="stylesheet" href="styles.css?v=20261129b" />
 </head>
 <body id="top">
   <header class="topbar">
@@ -62,14 +62,23 @@
     </div>
   </section>
 
-  <!-- Demo: continues straight from the title -->
+  <!-- TL;DR: concise takeaway right before the interactive search demo -->
+  <section class="tldr-band" id="tldr" aria-label="TL;DR">
+    <div class="container narrow">
+      <p class="tldr">
+        <span class="tldr-eyebrow">TL;DR</span>
+        <strong>ELP</strong> lets an LLM search offline via diagnostics to evolve executable loop programs for frozen transformers&mdash;deciding <em>which</em> blocks repeat, <em>how</em> states update, and <em>when</em> work is reused&mdash;then freezes the program with zero weight updates or search-LLM calls.
+      </p>
+    </div>
+  </section>
+
+  <!-- Demo: interactive search walkthrough -->
   <section class="demo" id="method">
     <div class="container">
       <div class="demo-head">
         <p class="demo-lead">
           <span class="demo-eyebrow">How the search works</span>
-          An LLM agent writes loop code for a frozen model, runs it, reads the diagnostics it wrote, and evolves the program&mdash;deciding
-          <em>which</em> blocks repeat, <em>how</em> states update, and <em>when</em> work is reused. Replay a real search:
+          Replay four real search trajectories across image, video, and text&mdash;inspecting program edits, runtime probes, and frozen replay:
         </p>
       </div>
       <div class="anim-card">
@@ -78,12 +87,9 @@
     </div>
   </section>
 
-  <!-- TL;DR & Headline numbers -->
-  <section class="section section-tldr" id="tldr">
+  <!-- Headline numbers -->
+  <section class="section section-tldr" id="highlights">
     <div class="container narrow">
-      <p class="tldr">
-        <strong>TL;DR.</strong> Given a frozen pretrained transformer, <strong>ELP</strong> lets an LLM use read-only diagnostics offline to evolve executable loop programs&mdash;deciding <em>which</em> blocks repeat, <em>how</em> states update, and <em>when</em> work is reused&mdash;then freezes the program for deployment with zero weight updates or search-LLM calls.
-      </p>
       <div class="stats">
         <div class="stat">
           <div class="stat-val">5.19&times;</div>
