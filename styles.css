@@ -1331,7 +1331,21 @@ pre.bib-code {
 
 /* TL;DR band (right before the interactive demo) */
 .tldr-band { padding: 2px 0 12px; scroll-margin-top: 72px; }
-.tldr-eyebrow { margin-right: 8px; font-family: var(--sans, system-ui, sans-serif); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ours); }
+.tldr-eyebrow {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--ours-soft);
+  border: 1px solid var(--ours-ring);
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  vertical-align: 1px;
+  color: var(--ours);
+}
 .tldr { margin: 0; font-size: 1.08rem; line-height: 1.62; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stat-val { font-size: 2.3rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
