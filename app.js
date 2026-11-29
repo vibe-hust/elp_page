@@ -89,7 +89,7 @@ const QUAL_SCENES = [
       { name: '25-step Base', flops: '31.58 TFLOPs', file: 'sr_dpg_372_base_full.jpg', verdict: '"SOOR" (DPG 0.80)', crop: [96, 12, 208, 100] },
       { name: '10-step Base', flops: '12.63 TFLOPs', file: 'sr_dpg_372_base_s10.jpg', verdict: 'Garbled (DPG 0.80)', crop: [96, 12, 208, 100] },
       { name: 'Loop w/o LG', flops: '56.04 TFLOPs', file: 'sr_dpg_372_loop_nolg.jpg', verdict: '"SJOR" (DPG 0.90)', crop: [96, 12, 208, 100] },
-      { name: 'Loop + LG', flops: '72.46 TFLOPs', file: 'sr_dpg_372_loop_lg.jpg', verdict: '"SLOP" (DPG 0.80)', crop: [96, 12, 208, 100] },
+      { name: 'Loop + LG', flops: '87.62 TFLOPs', file: 'sr_dpg_372_loop_lg.jpg', verdict: '"SLOP" (DPG 0.80)', crop: [96, 12, 208, 100] },
       { name: 'ELP (Ours, 10-step)', flops: '19.56 TFLOPs', file: 'sr_dpg_372_ours.jpg', verdict: '"STOP" (DPG 1.00)', crop: [96, 12, 208, 100], ours: true }
     ]
   },
@@ -115,7 +115,7 @@ const QUAL_SCENES = [
       { name: '25-step Base', flops: '31.58 TFLOPs', file: 'sr_dpg_378_base_full.jpg', verdict: 'Dark lens (0.90)', crop: [56, 32, 168, 120] },
       { name: '10-step Base', flops: '12.63 TFLOPs', file: 'sr_dpg_378_base_s10.jpg', verdict: 'Blob (0.70)', crop: [56, 32, 168, 120] },
       { name: 'Loop w/o LG', flops: '56.04 TFLOPs', file: 'sr_dpg_378_loop_nolg.jpg', verdict: 'Dark lens (0.90)', crop: [56, 32, 168, 120] },
-      { name: 'Loop + LG', flops: '72.46 TFLOPs', file: 'sr_dpg_378_loop_lg.jpg', verdict: 'Warped (0.90)', crop: [56, 32, 168, 120] },
+      { name: 'Loop + LG', flops: '87.62 TFLOPs', file: 'sr_dpg_378_loop_lg.jpg', verdict: 'Warped (0.90)', crop: [56, 32, 168, 120] },
       { name: 'ELP (Ours, 10-step)', flops: '19.56 TFLOPs', file: 'sr_dpg_378_ours.jpg', verdict: 'Red rim (1.00)', crop: [56, 32, 168, 120], ours: true }
     ]
   },

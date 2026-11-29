@@ -40,42 +40,42 @@
   const SCENARIOS = [
     {
       id: "scalerae",
-      pill: "Image \u00b7 Scale-RAE (+8.1 pp, 3.7\u00d7)",
+      pill: "Image \u00b7 Scale-RAE (+8.9 pp, 1.61\u00d7)",
       file: "candidate_scale_rae.py",
       modelTitle: "Scale-RAE (1.5B + 2.4B)",
       stackTitle: "Diffusion Transformer (32 Blocks)",
-      chartTitle: "Development Pareto HV (GenEval, DPG, Speedup)",
-      yLabel: "Dev HV \u2191",
-      yRange: [0.10, 0.98],
+      chartTitle: "Development Latency HV Gain (GenEval, DPG, Wall Speedup, Fig. 1e)",
+      yLabel: "HV Gain \u2191",
+      yRange: [0.10, 1.02],
       yTicks: [0.20, 0.45, 0.70, 0.95],
       yFmt: (v) => v.toFixed(2),
-      telemPrefix: "Dev HV",
+      telemPrefix: "HV Gain",
       telemFmt: (v) => v.toFixed(3),
       duration: 22.0,
       baselineCurve: [
-        { tNorm: 0.04, label: "R0", value: 0.297 },
-        { tNorm: 0.16, label: "R1", value: 0.636 },
-        { tNorm: 0.27, label: "R2", value: 0.701 },
-        { tNorm: 0.38, label: "R3", value: 0.713 },
-        { tNorm: 0.49, label: "R4", value: 0.730 },
-        { tNorm: 0.60, label: "R5", value: 0.731 },
-        { tNorm: 0.72, label: "R6", value: 0.732 },
-        { tNorm: 0.84, label: "R7", value: 0.754 },
-        { tNorm: 0.96, label: "R8", value: 0.792 }
+        { tNorm: 0.04, label: "R0", value: 0.298 },
+        { tNorm: 0.16, label: "R1", value: 0.612 },
+        { tNorm: 0.27, label: "R2", value: 0.677 },
+        { tNorm: 0.38, label: "R3", value: 0.691 },
+        { tNorm: 0.49, label: "R4", value: 0.710 },
+        { tNorm: 0.60, label: "R5", value: 0.711 },
+        { tNorm: 0.72, label: "R6", value: 0.713 },
+        { tNorm: 0.84, label: "R7", value: 0.733 },
+        { tNorm: 0.96, label: "R8", value: 0.764 }
       ],
-      baselineLegend: "Config Search (0.792)",
+      baselineLegend: "Config Search (0.764)",
       mainCurve: [
-        { tNorm: 0.04, act: 0, label: "R0", value: 0.170 },
-        { tNorm: 0.16, act: 1, label: "R1", value: 0.361 },
-        { tNorm: 0.27, act: 1, label: "R2", value: 0.374 },
-        { tNorm: 0.38, act: 1, label: "R3", value: 0.540 },
-        { tNorm: 0.49, act: 2, label: "R4", value: 0.579 },
-        { tNorm: 0.60, act: 2, label: "R5", value: 0.595 },
-        { tNorm: 0.72, act: 3, label: "R6", value: 0.785 },
-        { tNorm: 0.84, act: 4, label: "R7", value: 0.806 },
-        { tNorm: 0.96, act: 4, label: "R8", value: 0.915 }
+        { tNorm: 0.04, act: 0, label: "R0", value: 0.171 },
+        { tNorm: 0.16, act: 1, label: "R1", value: 0.387 },
+        { tNorm: 0.27, act: 1, label: "R2", value: 0.401 },
+        { tNorm: 0.38, act: 1, label: "R3", value: 0.561 },
+        { tNorm: 0.49, act: 2, label: "R4", value: 0.602 },
+        { tNorm: 0.60, act: 2, label: "R5", value: 0.618 },
+        { tNorm: 0.72, act: 3, label: "R6", value: 0.817 },
+        { tNorm: 0.84, act: 4, label: "R7", value: 0.836 },
+        { tNorm: 0.96, act: 4, label: "R8", value: 0.946 }
       ],
-      mainLegend: "ELP Programs (0.915)",
+      mainLegend: "ELP Programs (0.946)",
       acts: [
         {
           id: "r0",
@@ -86,11 +86,11 @@
           roundTag: "R0 \u00b7 Anchor",
           state: "anchor",
           stateLabel: "\u25cf Anchor Baseline",
-          flopsText: "72.46 TFLOPs",
+          flopsText: "87.62 TFLOPs",
           arcLabel: "K=4 passes",
-          orbLabel: "GenEval 58.56% Full (72.46 TF)",
-          narration: "R0 starts from naive Loop + LoopGuidance (25 steps, 72.46 TFLOPs), paying expensive reference passes on every looped step.",
-          observe: "Anchor Loop + LG costs 72.46 TFLOPs (0.784 s/img), yielding 57.90% held-out GenEval.",
+          orbLabel: "GenEval 58.56% Full (87.62 TF)",
+          narration: "R0 starts from naive Loop + LoopGuidance (25 steps, 87.62 TFLOPs), paying expensive reference passes on every looped step.",
+          observe: "Anchor Loop + LG costs 87.62 TFLOPs (0.784 s/img), yielding 58.56% full GenEval (79.71% DPG).",
           evolve: "Expose editable loop_forward(x, t_idx) over structure, state dynamics, and step control.",
           structBadge: "B12\u201327, K=4 dense",
           dynBadge: "Standard Loop + LG",
@@ -105,7 +105,7 @@
             "    h = loop_blocks_12_27(h)",
             "  d_loop = head(h)",
             "  return d_ref + w * (d_loop - d_ref)",
-            "# Anchor Loop+LG: 25 steps, 72.46 TFLOPs"
+            "# Anchor Loop+LG: 25 steps, 87.62 TFLOPs"
           ],
           svgMode: "steps_dense"
         },
@@ -120,7 +120,7 @@
           stateLabel: "\u2726 Co-Adapting Loop",
           flopsText: "15 steps \u00b7 K=2 Euler",
           arcLabel: "K=2 Euler (0.5)",
-          orbLabel: "15-step K=2 Euler (HV 0.540)",
+          orbLabel: "15-step K=2 Euler (HV 0.561)",
           narration: "Rounds 1\u20133 compress 25 steps to 15, isolate middle-late blocks 12\u201327 with K=2 damped Euler (0.5), and confine looping to t <= 0.5.",
           observe: "Layerwise B12\u201327 residuals stabilize at K=2 with half-weight Euler; late steps need no loops.",
           evolve: "Skip looping when t/T > 0.5, scale Euler update by 0.5, and set LoopGuidance w=3.0.",
@@ -153,9 +153,9 @@
           flopsText: "208 Traces \u00b7 +0 Slots",
           arcLabel: "K=2 (Probing)",
           orbLabel: "",
-          probeBanner: "guidance_probe.py: cos=0.995 | Lag-1 0.56",
+          probeBanner: "guidance_probe.py: cos=0.995 | Lag-1 0.56\u20130.73",
           narration: "In Rounds 4\u20135, the search LLM writes guidance_probe.py (208 traces) and falsifies lag-2 and linear extrapolation despite 0.995 cosine similarity.",
-          observe: "cos(D_loop, D_ref)=0.995, yet \u0394_t rel error is Lag-1 0.56\u20130.63 \u2713 vs Lag-2 0.86\u20131.10 \u2717, Linear 0.84\u20131.35 \u2717.",
+          observe: "cos(D_loop, D_ref)=0.994\u20130.995, yet \u0394_t rel error is Lag-1 0.56\u20130.73 \u2713 vs Lag-2 0.86\u20131.10 \u2717, Linear 0.84\u20131.35 \u2717.",
           evolve: "Reject lag>=2 & extrapolation; keep D_loop fresh on every active step and reuse Lag-1 \u0394_cache.",
           structBadge: "B12\u201327, K=2 probed",
           dynBadge: "Probe \u0394_t=D_loop-D_ref",
@@ -165,7 +165,7 @@
           code: [
             "# guidance_probe.py (read-only on 208 traces)",
             "cos_sim = cos(d_loop, d_ref)        # 0.994..0.995",
-            "err_lag1 = rms(delta[t-1] - delta)  # 0.56..0.63 OK",
+            "err_lag1 = rms(delta[t-1] - delta)  # 0.56..0.73 OK",
             "err_lag2 = rms(delta[t-2] - delta)  # 0.86..1.10 FAIL",
             "err_lin  = rms(extrap_2   - delta)  # 0.84..1.35 FAIL",
             "# Decision: refresh D_ref on even steps {0,2,4},",
@@ -185,9 +185,9 @@
           flopsText: "19.56 TFLOPs",
           arcLabel: "K=2 Euler (0.5)",
           orbLabel: "Ctrl +3.91 pp (60.23\u219264.14)",
-          narration: "In Round 6, ELP rewrites 10-step control to refresh D_ref on steps {0,2,4} and reuse 1-step \u0394_cache on odd steps, jumping HV from 0.595 to 0.785.",
+          narration: "In Round 6, ELP rewrites 10-step control to refresh D_ref on steps {0,2,4} and reuse 1-step \u0394_cache on odd steps, jumping Latency HV gain from 0.618 to 0.817.",
           observe: "Matched-call control confirms 1-step \u0394 reuse beats omitting D_ref (64.14 vs 60.23 GenEval, +3.91 pp).",
-          evolve: "Deploy 10-step strided reuse (5->3 D_ref calls): ELP 0.785 breaks past Config ceiling (0.732).",
+          evolve: "Deploy 10-step strided reuse (5->3 D_ref calls): ELP 0.817 breaks past Config ceiling (0.713).",
           structBadge: "B12\u201327, K=2 Euler",
           dynBadge: "Fresh D_loop + \u0394_cache",
           ctrlBadge: "10 steps; D_ref {0,2,4}",
@@ -213,11 +213,11 @@
           roundTag: "R7\u2013R8 \u00b7 Freeze",
           state: "frozen",
           stateLabel: "\ud83d\udd12 Frozen Program",
-          flopsText: "19.56 TF (3.71\u00d7 LG)",
+          flopsText: "19.56 TF (4.48\u00d7 LG)",
           arcLabel: "K=2 Euler (0.5)",
-          orbLabel: "Held-out +8.10 pp | 4.48\u00d7 Wall",
-          narration: "Rounds 7\u20138 lift HV to 0.915 vs Config Search 0.792 and freeze Speed (60.54% full / +8.10 pp held-out GenEval, 4.48\u00d7 wall vs LG) and Quality (60.98%).",
-          observe: "R7 prunes unstable RMS rescale (\u22125.47 GenEval); R8 Speed cuts cost 3.71\u00d7 vs LG & Quality hits 60.98%.",
+          orbLabel: "Full 60.54% (+8.90 pp) | 1.61\u00d7 Base",
+          narration: "Rounds 7\u20138 lift Latency HV gain to 0.946 vs Config Search 0.764 and freeze Speed (60.54% full GenEval, +8.90 pp vs 51.64% Base at 1.61\u00d7 Base / 4.48\u00d7 LG) and Quality (60.98%, +9.34 pp).",
+          observe: "Full benchmark: Speed reaches 60.54% GenEval / 80.19% DPG (1.61\u00d7 Base / 4.48\u00d7 LG); Quality reaches 60.98% (+9.34 pp).",
           evolve: "Freeze (code, \u03bb) permanently: Speed runs 0.175 s/img (1.61\u00d7 Base / 4.48\u00d7 LG) with 0 LLM calls.",
           structBadge: "B12\u201327, K=2 (Frozen)",
           dynBadge: "Euler + 1-step \u0394_cache",
@@ -225,14 +225,14 @@
           frozen: true,
           codeDiff: [],
           code: [
-            "# FROZEN DEPLOYMENT (Held-out GenEval +8.10 pp)",
+            "# FROZEN DEPLOYMENT (Full GenEval: 60.54%, +8.90 pp vs Base)",
             "def loop_forward_frozen(x, t_idx):",
             "  if t_idx >= 5: return unlooped_pass(x)",
             "  d_loop = eval_loop_b12_27(x, K=2, euler=0.5)",
             "  if t_idx in (0, 2, 4):",
             "    d_ref = unlooped_pass(x)",
             "    delta_cache = (d_loop - d_ref).detach()",
-            "  return d_loop + 2.0 * delta_cache  # 4.48x wall vs LG"
+            "  return d_loop + 2.0 * delta_cache  # 4.48x vs LG"
           ],
           svgMode: "steps_strided"
         }
@@ -240,34 +240,36 @@
     },
     {
       id: "looped",
-      pill: "Image \u00b7 Looped-DiT (7.86\u00d7, +102% HV)",
+      pill: "Image \u00b7 Looped-DiT (+4.07 pp, 7.82\u00d7)",
       file: "looped_dit_program.py",
       modelTitle: "Looped-DiT-B32 (5B Core)",
       stackTitle: "Weight-Tied Diffusion Core (6 + 5\u00d7K + 6)",
-      chartTitle: "Development Pareto HV (+102.1% over Native Ref)",
-      yLabel: "Dev HV \u2191",
-      yRange: [2.4, 6.2],
-      yTicks: [2.8, 3.8, 4.8, 5.8],
-      yFmt: (v) => v.toFixed(1),
-      telemPrefix: "Dev HV",
-      telemFmt: (v) => v.toFixed(2),
+      chartTitle: "Full-Benchmark GenEval Across Operating Points (Table 1b & S3/S15)",
+      yLabel: "Full GenEval \u2191",
+      yRange: [78.8, 85.8],
+      yTicks: [79.5, 81.5, 83.5, 85.5],
+      yFmt: (v) => v.toFixed(1) + "%",
+      telemPrefix: "Full GenEval",
+      telemFmt: (v) => v.toFixed(2) + "%",
       duration: 18.0,
       baselineCurve: [
-        { tNorm: 0.06, label: "Native", value: 2.88 },
-        { tNorm: 0.30, label: "R0", value: 2.88 },
-        { tNorm: 0.48, label: "R1", value: 2.88 },
-        { tNorm: 0.68, label: "R4", value: 2.88 },
-        { tNorm: 0.94, label: "R8", value: 2.88 }
+        { tNorm: 0.05, label: "14s Native", value: 84.65 },
+        { tNorm: 0.23, label: "R0 Probes", value: 84.65 },
+        { tNorm: 0.43, label: "15s Sched.", value: 84.65 },
+        { tNorm: 0.62, label: "14s Speed", value: 84.65 },
+        { tNorm: 0.80, label: "20s Bal.", value: 84.65 },
+        { tNorm: 0.94, label: "25s Qual.", value: 84.65 }
       ],
-      baselineLegend: "Native Frontier (2.88)",
+      baselineLegend: "100s Native Ref (84.65%)",
       mainCurve: [
-        { tNorm: 0.06, act: 0, label: "Native", value: 2.88 },
-        { tNorm: 0.30, act: 1, label: "R0", value: 5.30 },
-        { tNorm: 0.48, act: 2, label: "R1", value: 5.71 },
-        { tNorm: 0.68, act: 2, label: "R4", value: 5.75 },
-        { tNorm: 0.94, act: 3, label: "R8", value: 5.81 }
+        { tNorm: 0.05, act: 0, label: "14s Native", value: 79.36 },
+        { tNorm: 0.23, act: 1, label: "R0 Probes", value: 79.36 },
+        { tNorm: 0.43, act: 2, label: "15s Sched.", value: 82.44 },
+        { tNorm: 0.62, act: 2, label: "14s Speed", value: 83.43 },
+        { tNorm: 0.80, act: 3, label: "20s Bal.", value: 85.03 },
+        { tNorm: 0.94, act: 3, label: "25s Qual.", value: 85.08 }
       ],
-      mainLegend: "ELP Frontier (5.81, +102%)",
+      mainLegend: "ELP Operating Points (85.08%)",
       acts: [
         {
           id: "l_base",
@@ -282,7 +284,7 @@
           arcLabel: "Uniform K=4",
           orbLabel: "100s Native: 400 Core Passes",
           narration: "Even on Looped-DiT-B32 (pretrained with a 5-block recurrent core), native inference runs uniform K=4 passes at every step (400 passes, 53.18 TFLOPs).",
-          observe: "Cutting native K=4 straight to 14 steps crashes GenEval from 84.65% down to 79.36%.",
+          observe: "Cutting native K=4 straight to 14 steps drops full GenEval from 84.65% down to 79.36% (DPG 81.31%).",
           evolve: "Expose warped SNR schedule, core loop depth K_t, dual-stream transitions, and residual cache.",
           structBadge: "5B core, uniform K=4",
           dynBadge: "Fixed K=4 core pass",
@@ -297,7 +299,7 @@
             "      img, txt = run_weight_tied_core(img, txt)",
             "    pred = post_blocks(img, txt)",
             "    x_t = euler_step(x_t, pred, idx)",
-            "# 100s Ref: 53.18 TF (0.814 s/img); 14s drops -5.3 pp!"
+            "# 100s Ref: 53.18 TF (0.814 s/img); 14s drops to 79.36%"
           ],
           svgMode: "stride_cache"
         },
@@ -310,25 +312,25 @@
           roundTag: "R0 \u00b7 Diagnostics",
           state: "probe",
           stateLabel: "\u25c6 Trajectory Probes",
-          flopsText: "64 Samples \u00b7 Parity OK",
+          flopsText: "16 Anchors \u00b7 Parity OK",
           arcLabel: "Probing Core",
           orbLabel: "",
-          probeBanner: "Curvature 0.836@t=0.02 | Res cos 0.999+",
-          narration: "Round 0 probes pinpoint high initial curvature (0.836), 0.999+ cross-step (h4\u2212h2) residual cosine, and unstable CFG variance (0.735), driving 97% of gain by R1.",
-          observe: "(h4\u2212h2) cosine reaches 0.9989\u20130.9997 across t in [0.15, 0.90], while CFG diffs vary wildly (0.735).",
+          probeBanner: "Curvature 0.836@t=0.02 | Res cos >0.997",
+          narration: "Round 0 probes (16 anchor prompts) pinpoint high initial curvature (0.836), >0.997 cross-step (h4\u2212h2) cosine, and high CFG variation (0.53\u20130.74), driving ~97% of the +102.1% HV gain in R0\u2013R1.",
+          observe: "(h4\u2212h2) cosine stays >0.997 beyond t=0.10, while CFG difference variation remains 0.53\u20130.74.",
           evolve: "Warp SNR toward early curvature, reject CFG caching, and cache (h4\u2212h2) across 4/2 strides.",
           structBadge: "B_core r=1..4 probed",
-          dynBadge: "Cos(r_j,r_{j-1})=0.999",
-          ctrlBadge: "Falsify CFG reuse (0.74)",
+          dynBadge: "Cos(r_j,r_{j-1}) > 0.997",
+          ctrlBadge: "Reject CFG reuse (0.74)",
           frozen: false,
           codeDiff: [1, 2, 3, 4],
           code: [
-            "# Trajectory diagnostics (64 dev prompts, bit-exact):",
-            "curv(t=0.02) = 0.836 vs 0.018..0.021 mid-band",
-            "cos(h4_h2[j], h4_h2[j-1]) = 0.9989..0.9997  # REUSE OK",
-            "cfg_diff_rel_var(t=0.90)  = 0.735           # REJECT!",
+            "# Trajectory diagnostics (16 anchor prompts, bit-exact):",
+            "curv(t=0.02) = 0.836  # collapses across t in [0.15, 0.50]",
+            "cos(h4_h2[j], h4_h2[j-1]) > 0.997  # REUSE OK (t > 0.10)",
+            "cfg_diff_rel_var = 0.53..0.74      # REJECT CFG CACHE!",
             "# Insight: pair warped SNR with bounded delta_2->4",
-            "# Jump in R0-R1 alone: HV 2.88 -> 5.30 -> 5.71!"
+            "# R0-R1 capture ~97% of the +102.1% cumulative HV gain!"
           ],
           svgMode: "probe_bars"
         },
@@ -343,10 +345,10 @@
           stateLabel: "\u2726 Co-Adapting Dynamics",
           flopsText: "6.80 TF (48 passes)",
           arcLabel: "Kt\u2208{4,2} + Extrap",
-          orbLabel: "14s +4.21 pp | 25s 86.34% Dev",
+          orbLabel: "14s +4.07 pp Full | 25s 85.08% Full",
           narration: "ELP co-designs curvature-warped SNR (s=1.38), dual-stream extrapolation (\u03b1=0.20), tapered x0 AB2 (\u03b2=0.32), and bounded K_t in {4,2} reuse (age <= 2).",
-          observe: "R4 tapered x0 reaches 86.34% dev GenEval; R6 prunes stale cache age > 2 for 85.17% at 7.21x.",
-          evolve: "Alternate K_t in {4,2}: cut 14s passes 56->48 (6.80 TF) & beat Schedule-only by +1.32 pp.",
+          observe: "R4 tapered x0 lifts 25s Quality to 85.08% full GenEval; R6 caps cache age <= 2, cutting 14s passes 56->48 (6.80 TF).",
+          evolve: "At matched compute (~6.8 TF), complete Speed beats 15s Schedule-only (83.43% vs 82.44% full GenEval; 85.11% vs 84.08% DPG).",
           structBadge: "Adaptive Kt\u2208{4,2} (48p)",
           dynBadge: "Dual Extrap + x0 AB2",
           ctrlBadge: "Warped SNR s=1.38, age<=2",
@@ -372,21 +374,21 @@
           roundTag: "R8 \u00b7 Freeze & Beat 100s",
           state: "frozen",
           stateLabel: "\ud83d\udd12 Frozen Program",
-          flopsText: "7.86\u00d7 / 5.53\u00d7 Wall",
-          arcLabel: "48 Passes (7.86\u00d7)",
-          orbLabel: "Balanced 5.53\u00d7 Beats 100s!",
-          narration: "Frozen Balanced (20s) beats 100s Native on held-out GenEval (84.92% vs 84.43%) at 5.53\u00d7 H100 wall speedup; Speed (14s) runs at 7.86\u00d7 wall speedup (+4.21 pp).",
-          observe: "Held-out (1,298 prompts): Speed 7.86x wall (+4.21 pp GenEval, +3.96 pp DPG); Balanced 5.53x beats 100s.",
-          evolve: "Freeze standalone inference code: HV 2.88 -> 5.81 (+102.1%) with zero LLM calls at deployment.",
+          flopsText: "7.82\u00d7 / 5.50\u00d7 FLOPs",
+          arcLabel: "48 Passes (7.82\u00d7)",
+          orbLabel: "Balanced 5.50\u00d7 Beats 100s!",
+          narration: "Frozen Quality (25s, 85.08% @ 4.00\u00d7) and Balanced (20s, 85.03% @ 5.50\u00d7) both surpass 100s Native (84.65%); Speed (14s) gains +4.07 pp full GenEval at 7.82\u00d7 FLOPs (7.86\u00d7 wall).",
+          observe: "Full benchmark: Speed 83.43% (+4.07 pp vs 14s Native); Balanced 85.03% (+2.76 pp vs 20s); Quality 85.08% (+1.92 pp vs 25s).",
+          evolve: "Freeze standalone inference code (+102.1% cumulative HV) with zero search-LLM calls at deployment.",
           structBadge: "48 / 68 Core Passes",
           dynBadge: "Verified AB2 + Reuse",
-          ctrlBadge: "Speed 7.86\u00d7 / Bal 5.53\u00d7",
+          ctrlBadge: "Speed 7.82\u00d7 / Bal 5.50\u00d7",
           frozen: true,
           codeDiff: [],
           code: [
-            "# FROZEN DEPLOYMENT (32x H100 Measured Wall Speedup)",
-            "# Speed (14s, 6.80 TF): 7.86x wall, +4.21 pp held GenEval",
-            "# Balanced (20s, 9.67 TF): 5.53x wall, 84.92% > 100s (84.43%)",
+            "# FROZEN DEPLOYMENT (Full-Benchmark GenEval, Table S3/S15)",
+            "# Speed (14s, 6.80 TF): 7.82x FLOPs / 7.86x wall, +4.07 pp full",
+            "# Balanced (20s, 9.67 TF): 5.50x FLOPs, 85.03% > 100s (84.65%)",
             "pred = post_blocks(img, txt)",
             "if prev_pred is not None:  # tapered x0 AB2 (beta=0.32)",
             "  pred += (0.32 * taper(t0) * dt_ratio) * (pred - prev_pred)",
@@ -398,35 +400,33 @@
     },
     {
       id: "video",
-      pill: "Video \u00b7 LongLive 2.0 (\u221261% Drift)",
+      pill: "Video \u00b7 LongLive 2.0 (\u221261.3% Drift)",
       file: "longlive2_program.py",
       modelTitle: "LongLive 2.0 5B (30 Blk)",
       stackTitle: "Causal Wan-DiT Stack (30 Blocks)",
-      chartTitle: "RememBench T2V Revisit Error (Held-out 80 LPIPS \u2193)",
+      chartTitle: "RememBench T2V Revisit Error (All-100 LPIPS \u2193, Table 1d)",
       yLabel: "LPIPS \u2193",
       yRange: [0.12, 0.42],
       yTicks: [0.15, 0.25, 0.35, 0.40],
       yFmt: (v) => v.toFixed(2),
-      telemPrefix: "Held LPIPS",
+      telemPrefix: "All-100 LPIPS",
       telemFmt: (v) => v.toFixed(3),
       invertBetter: true,
       duration: 18.0,
       baselineCurve: [
-        { tNorm: 0.06, label: "Native", value: 0.198 },
-        { tNorm: 0.30, label: "Fixed Loop", value: 0.198 },
-        { tNorm: 0.50, label: "Per-Blk K=5", value: 0.198 },
-        { tNorm: 0.68, label: "Win K=4", value: 0.198 },
-        { tNorm: 0.94, label: "Win K=6", value: 0.198 }
+        { tNorm: 0.06, label: "Native", value: 0.385 },
+        { tNorm: 0.34, label: "Probes", value: 0.385 },
+        { tNorm: 0.68, label: "Win B11\u201318", value: 0.385 },
+        { tNorm: 0.94, label: "Frozen", value: 0.385 }
       ],
-      baselineLegend: "Fixed Loop Ref (0.198)",
+      baselineLegend: "Native All-100 (0.385)",
       mainCurve: [
-        { tNorm: 0.06, act: 0, label: "Native", value: 0.391 },
-        { tNorm: 0.30, act: 1, label: "Fixed Loop", value: 0.198 },
-        { tNorm: 0.50, act: 2, label: "Per-Blk K=5", value: 0.185 },
-        { tNorm: 0.68, act: 2, label: "Win K=4", value: 0.167 },
-        { tNorm: 0.94, act: 3, label: "Win K=6", value: 0.158 }
+        { tNorm: 0.06, act: 0, label: "Native", value: 0.385 },
+        { tNorm: 0.34, act: 1, label: "Probes", value: 0.385 },
+        { tNorm: 0.68, act: 2, label: "Win B11\u201318", value: 0.149 },
+        { tNorm: 0.94, act: 3, label: "Frozen", value: 0.149 }
       ],
-      mainLegend: "ELP Trajectory (0.158)",
+      mainLegend: "ELP All-100 (0.149, \u221261.3%)",
       acts: [
         {
           id: "v_native",
@@ -437,12 +437,12 @@
           roundTag: "Anchor \u00b7 Native",
           state: "anchor",
           stateLabel: "\u25cf Native Baseline",
-          flopsText: "48/100 Collapse",
+          flopsText: "48/100 Collapses",
           arcLabel: "No Loop",
           orbLabel: "All-100 LPIPS: 0.3852 (Drifts)",
-          narration: "Without looping, autoregressive chunk-wise video rollouts commit per-chunk errors to the causal KV cache and collapse on 48 of 100 scenes upon revisit.",
-          observe: "Departure->revisit error compounds in causal KV (Held-out LPIPS 0.3907, CLIP 0.8551).",
-          evolve: "Define autoregressive rollout baseline on 20 dev scenes (80 held-out isolated).",
+          narration: "Without looping, autoregressive chunk-wise video rollouts commit per-chunk errors to the causal KV cache, producing severe drift (LPIPS > 0.40) on 48 of 100 scenes.",
+          observe: "Native rollout drifts on revisit: All-100 LPIPS 0.3852 (CLIP 0.8585, TempSSIM 0.9681).",
+          evolve: "Profile block-level residuals and causal KV behavior across RememBench chunk rollouts.",
           structBadge: "30 blocks, no loop",
           dynBadge: "Single forward pass",
           ctrlBadge: "4 UniPC, write KV all",
@@ -454,7 +454,7 @@
             "  for idx in range(30):",
             "    x, kv = blocks[idx](x, kv_cache, write_kv=True)",
             "  return x",
-            "# Native held-out LPIPS: 0.3907 (48/100 collapses)"
+            "# Native All-100 LPIPS: 0.3852 (48/100 scenes > 0.40)"
           ],
           svgMode: "video_kv"
         },
@@ -462,30 +462,30 @@
           id: "v_scope",
           start: 4.0,
           end: 8.6,
-          focusT: 5.40,
+          focusT: 6.12,
           compIdx: 1,
-          roundTag: "Probes + Scoping",
+          roundTag: "Diagnostics \u00b7 Band",
           state: "probe",
-          stateLabel: "\u25c6 Probes + Block Scope",
-          flopsText: "Dev HV 0.712\u2192",
-          arcLabel: "Fixed B12\u201319",
+          stateLabel: "\u25c6 Residual Probes",
+          flopsText: "Avoid B1 & B29",
+          arcLabel: "Probing B0..29",
           orbLabel: "",
-          probeBanner: "Residual probes: avoid B1/B29; pick B11\u201318",
-          narration: "Diagnostics flag boundary instabilities (block 1 & block 29) and show block-level loop scoping prevents sub-layer overfitting on 20 scenes (0.402 -> 0.198 LPIPS).",
-          observe: "Unscoped FFN search overfits N=20 (held LPIPS 0.402); Fixed block loop cuts drift to 0.198.",
-          evolve: "Expose band, window vs per-block mode, active steps, and K inside block-scoped KV contract.",
+          probeBanner: "Negative align at B1; residual spike at B29",
+          narration: "Baseline diagnostics reveal negative input\u2013residual alignment at early blocks (block 1) and residual spikes at terminal block 29, motivating middle-band recurrence with deferred KV commits.",
+          observe: "Boundary blocks (B1, B29) destabilize repetition; final-pass KV writes prevent intermediate passes from polluting context.",
+          evolve: "Focus recurrence on contiguous middle blocks and coordinate active high-noise UniPC steps.",
           structBadge: "Middle band scoped",
           dynBadge: "Euler + deferred KV",
-          ctrlBadge: "Block-scoped N=20",
+          ctrlBadge: "Shift-5 UniPC steps",
           frozen: false,
           codeDiff: [1, 2, 3, 4],
           code: [
-            "# Diagnostic & edit-granularity check (N=20 scenes):",
-            "# Boundary B1/B29 residuals spike -> avoid endpoints",
-            "# Unscoped FFN overfits N=20 (0.402) vs Fixed (0.198)",
-            "# Block-scoped loop contract (band/steps/K open):",
+            "# Baseline block diagnostics (Appendix Sec. B.3):",
+            "# Block 1 shows negative input-residual alignment",
+            "# Block 29 exhibits terminal residual spikes",
+            "# -> Concentrate recurrence on contiguous middle band",
             "for r in range(K):",
-            "  # read-only passes before final-pass KV commit!"
+            "  # keep historical KV fixed until final pass r == K-1"
           ],
           svgMode: "video_kv"
         },
@@ -498,12 +498,12 @@
           roundTag: "Windowwise + KV Defer",
           state: "rewrite",
           stateLabel: "\u2726 Windowwise Evolution",
-          flopsText: "Dev HV 0.857",
+          flopsText: "Steps {0,1,2} (+0.036 HV)",
           arcLabel: "Win B11\u201318",
-          orbLabel: "Win K=4 Beats Per-Blk K=5!",
-          narration: "Search lifts Dev HV 0.712 -> 0.857, finding contiguous windowwise B11\u201318 at steps {0,1,2} outperforms per-block K=5 even at K=4 (0.167 LPIPS, 0.9228 CLIP).",
-          observe: "Contiguous window B11\u201318 beats per-block K=5 (0.185 -> 0.167) and Fixed Loop (0.198) on 80 held-out.",
-          evolve: "Loop contiguous window W_{11..18} K=6 times with Euler 1/6; commit KV only at r=5.",
+          orbLabel: "All-100 LPIPS 0.1492 (\u221261.3%)",
+          narration: "Activating high-noise step 0 (t=999) alongside {1,2} unlocks the block-11 boundary (+0.036 HV), yielding contiguous windowwise B11\u201318 (K=6) with final-pass KV commits.",
+          observe: "All-100 LPIPS drops 61.3% (0.3852 -> 0.1492), CLIP rises 0.8585 -> 0.9282, and severe collapses fall 48 -> 5.",
+          evolve: "Loop contiguous window W_{11..18} K=6 times with Euler 1/6 at steps {0,1,2}; commit KV only at r=5.",
           structBadge: "Window B11\u201318, K=6",
           dynBadge: "Windowwise Euler 1/6",
           ctrlBadge: "Steps {0,1,2}; r=5 KV",
@@ -533,8 +533,8 @@
           flopsText: "\u221261.3% All-100 LPIPS",
           arcLabel: "K=6 (r=5 Commit)",
           orbLabel: "10\u00d7 Fewer Collapses (48\u21925)",
-          narration: "Frozen Windowwise K=6 slashes all-100 LPIPS by 61.3% (0.1492 vs 0.3852), cuts held-out LPIPS 20.4% past Fixed Loop (0.1577 vs 0.1982), and drops collapses tenfold.",
-          observe: "Held-out LPIPS 0.1577 (\u221259.6%), CLIP 0.9213 (all-100: 0.9282), collapses 48->5 (41->4 held-out).",
+          narration: "Frozen Windowwise K=6 cuts all-100 LPIPS by 61.3% (0.3852 -> 0.1492), cuts hardest-quartile drift by 63.0% (+0.158 CLIP), and drops severe collapses from 48 to 5.",
+          observe: "All-100 CLIP 0.8585 -> 0.9282, LPIPS 0.3852 -> 0.1492 (median 0.0974), TempSSIM 0.9681 -> 0.9905.",
           evolve: "Freeze deterministic 16s chunk-rollout module with zero search-LLM overhead at deployment.",
           structBadge: "Win B11\u201318, K=6",
           dynBadge: "Euler (1/6) Verified",
@@ -543,7 +543,7 @@
           codeDiff: [],
           code: [
             "# FROZEN DEPLOYMENT (All-100 LPIPS: 0.3852 -> 0.1492, -61.3%)",
-            "# Held-out LPIPS: 0.1577 (-59.6% vs Native, -20.4% vs Fixed)",
+            "# All-100 CLIP: 0.8585 -> 0.9282; Collapses: 48 -> 5",
             "def chunk_step_frozen(x, step_idx, kv_cache):",
             "  h = prefix_0_10(x, write_kv=True)",
             "  if step_idx in (0, 1, 2):",
@@ -557,32 +557,32 @@
     },
     {
       id: "dory",
-      pill: "Text \u00b7 Dory1.0-4B (Beats K=4 at 1.7\u00d7)",
+      pill: "Text \u00b7 Dory1.0-4B (Beats K=4 at 1.68\u00d7)",
       file: "dory_open_program.py",
       modelTitle: "Dory1.0-4B (Elastic Core)",
       stackTitle: "Pretrained Elastic Recurrent LM",
-      chartTitle: "Open-Ended 80% Held-Out Avg (IFBench, GPQA-D, SciCode)",
-      yLabel: "Held-out Avg \u2191",
-      yRange: [61.6, 62.7],
-      yTicks: [61.8, 62.1, 62.4, 62.7],
+      chartTitle: "Open-Ended Full-Benchmark Avg (IFBench, GPQA-D, SciCode, Table S6)",
+      yLabel: "Full Avg \u2191",
+      yRange: [60.7, 61.8],
+      yTicks: [60.9, 61.2, 61.5, 61.8],
       yFmt: (v) => v.toFixed(1) + "%",
-      telemPrefix: "Held Avg",
+      telemPrefix: "Full Avg",
       telemFmt: (v) => v.toFixed(2) + "%",
       duration: 18.0,
       baselineCurve: [
-        { tNorm: 0.08, label: "Native K=2", value: 61.87 },
-        { tNorm: 0.34, label: "Native K=4", value: 61.87 },
-        { tNorm: 0.66, label: "Per-Loop KV", value: 61.87 },
-        { tNorm: 0.94, label: "Last-Loop KV", value: 61.87 }
+        { tNorm: 0.08, label: "Native K=2", value: 61.18 },
+        { tNorm: 0.34, label: "Native K=4", value: 61.18 },
+        { tNorm: 0.66, label: "Per-Loop KV", value: 61.18 },
+        { tNorm: 0.94, label: "Last-Loop KV", value: 61.18 }
       ],
-      baselineLegend: "Native K=4 (61.87%, 161k TF)",
+      baselineLegend: "Native K=4 (61.18%, 161k TF)",
       mainCurve: [
-        { tNorm: 0.08, act: 0, label: "Native K=2", value: 61.82 },
-        { tNorm: 0.34, act: 1, label: "Native K=4", value: 61.87 },
-        { tNorm: 0.66, act: 2, label: "Per-Loop KV", value: 62.09 },
-        { tNorm: 0.94, act: 3, label: "Last-Loop KV", value: 62.50 }
+        { tNorm: 0.08, act: 0, label: "Native K=2", value: 60.92 },
+        { tNorm: 0.34, act: 1, label: "Native K=4", value: 61.18 },
+        { tNorm: 0.66, act: 2, label: "Per-Loop KV", value: 61.45 },
+        { tNorm: 0.94, act: 3, label: "Last-Loop KV", value: 61.58 }
       ],
-      mainLegend: "ELP K=2 (62.50%, 96k TF)",
+      mainLegend: "ELP K=2 (61.58%, 96k TF)",
       acts: [
         {
           id: "d_base",
@@ -595,9 +595,9 @@
           stateLabel: "\u25cf Native Pretrained Core",
           flopsText: "96k vs 161k TFLOPs",
           arcLabel: "Native K=2 / K=4",
-          orbLabel: "K=4 Adds Only +0.05 pp!",
-          narration: "On Dory1.0-4B (pretrained with an elastic recurrent block), doubling native depth from K=2 to K=4 spends 161,198 TFLOPs yet gains only +0.05 pp held-out avg.",
-          observe: "Held-out avg barely moves from 61.82% (K=2, 96.3k TF) to 61.87% (K=4, 161.2k TF, 0.58x speed).",
+          orbLabel: "Full Avg: 60.92% (K=2) vs 61.18% (K=4)",
+          narration: "On Dory1.0-4B (pretrained with an elastic recurrent block), doubling native depth from K=2 to K=4 raises compute from 96,300 to 161,198 TFLOPs (0.58\u00d7 wall speed) for 60.92% -> 61.18% full avg.",
+          observe: "Full 8-repeat avg moves from 60.92% (K=2, 96,300 TF) to 61.18% (K=4, 161,198 TF, 0.60\u00d7 FLOPs speed).",
           evolve: "Search inter-loop hyperspherical transitions & KV commit policy at K=2 compute budget.",
           structBadge: "Weight-tied core K=2",
           dynBadge: "Native recurrence",
@@ -610,7 +610,7 @@
             "  for k in range(K):    # K=4 costs 161,198 TFLOPs",
             "    h = recurrent_core(h, kv_cache, write_kv=True)",
             "  return coda_head(h)",
-            "# Native held-out: K=2 61.82% | K=4 61.87% (0.58x)"
+            "# Full avg: K=2 60.92% (96,300 TF) | K=4 61.18% (161,198 TF)"
           ],
           svgMode: "dory_geo"
         },
@@ -627,8 +627,8 @@
           arcLabel: "Trajectory Probe",
           orbLabel: "",
           probeBanner: "Passes 1->2 set unit-sphere geodesic",
-          narration: "Runtime probes show passes 1 and 2 already establish each token's dominant angular trajectory on the unit hypersphere, while per-loop KV retains pass-1 noise.",
-          observe: "Pass-1->2 angular displacement predicts K=4 direction; per-loop KV caches unconverged k=1 states.",
+          narration: "Runtime probes show passes 1 and 2 already establish each token's dominant angular trajectory on the normalized hypersphere, while per-loop KV retains pass-1 noise.",
+          observe: "Euclidean shortcuts distort unit-sphere norms; bounded geodesic extrapolation after pass 2 tracks deeper K=4 updates.",
           evolve: "Synthesize bounded geodesic extrapolation after k=2 and defer KV commits to last loop pass.",
           structBadge: "Weight-tied core K=2",
           dynBadge: "Angular orbit probed",
@@ -641,7 +641,7 @@
             "u2 = normalize(h_after_pass2)",
             "theta = angle_between(u1, u2)  # dominant K=4 axis",
             "# Finding: pass-2 direction predicts K=4 depth;",
-            "# Per-loop KV pollutes decoding with unconverged u1!"
+            "# Consolidating last-loop KV improves every benchmark!"
           ],
           svgMode: "dory_geo"
         },
@@ -654,15 +654,15 @@
           roundTag: "Geodesic Extrap (K=2)",
           state: "rewrite",
           stateLabel: "\u2726 Geodesic Dynamics",
-          flopsText: "95,223 TF (1.72\u00d7 Wall)",
+          flopsText: "95,223 TF (1.69\u00d7 FLOPs)",
           arcLabel: "K=2 + Geodesic",
-          orbLabel: "Beats Native K=4 at 1.72\u00d7!",
-          narration: "Applying bounded geodesic extrapolation after pass 2 approximates K=4 thinking at K=2 compute (95,223 TFLOPs), beating Native K=4 at 1.72\u00d7 wall speedup.",
-          observe: "Even with per-loop KV, geodesic K=2 lifts held-out avg to 62.09% (GPQA-D 72.15%) at 1.72x vs K=4.",
+          orbLabel: "Full 61.45% > K=4 @ 1.72\u00d7 Wall!",
+          narration: "Applying bounded geodesic extrapolation after pass 2 approximates K=4 thinking at K=2 compute (95,223 TFLOPs), beating Native K=4 (61.45% vs 61.18% full) at 1.69\u00d7 FLOPs / 1.72\u00d7 wall.",
+          observe: "With per-loop KV, geodesic K=2 reaches 61.45% full avg (IFBench 78.88%, GPQA-D 71.53%, SciCode 33.94%).",
           evolve: "Commit converged post-extrapolation last-loop KV states across decoding steps.",
           structBadge: "K=2 + Geodesic step",
           dynBadge: "Unit-sphere extrap.",
-          ctrlBadge: "95,223 TF (1.72x K=4)",
+          ctrlBadge: "95,223 TF (1.69x K=4)",
           frozen: false,
           codeDiff: [2, 3, 4, 5],
           code: [
@@ -672,7 +672,7 @@
             "  h2 = recurrent_core(h1, kv_cache, write_kv=False)",
             "  # Bounded geodesic extrapolation replaces passes 3 & 4",
             "  h_geo = bounded_geodesic_extrap(h1, h2)",
-            "  return coda_head(h_geo)  # Per-loop: 62.09% @ 1.72x"
+            "  return coda_head(h_geo)  # Per-loop: 61.45% @ 1.72x"
           ],
           svgMode: "dory_geo"
         },
@@ -685,20 +685,20 @@
           roundTag: "Confirmed \u00b7 Frozen",
           state: "frozen",
           stateLabel: "\ud83d\udd12 Frozen Program",
-          flopsText: "95,719 TF (1.65\u00d7 Wall)",
+          flopsText: "95,719 TF (1.68\u00d7 FLOPs)",
           arcLabel: "K=2 Geo + Last KV",
-          orbLabel: "Held 62.50% | GPQA +1.74 pp",
-          narration: "Frozen K=2 with geodesic extrapolation and converged last-loop KV reaches 62.50% held-out avg (+1.74 pp GPQA-D), beating Native K=4 at 1.65\u00d7 wall / 1.68\u00d7 FLOPs speed.",
-          observe: "Leads every benchmark: IFBench 79.48%, GPQA-D 72.31% (+1.74 pp vs K=2), SciCode 35.71%.",
+          orbLabel: "Full 61.58% | GPQA-D 71.72%",
+          narration: "Frozen K=2 with geodesic extrapolation and converged last-loop KV reaches 61.58% full avg (GPQA-D 71.72% vs 70.39% K=2 / 71.02% K=4), beating Native K=4 at 1.68\u00d7 FLOPs / 1.65\u00d7 wall.",
+          observe: "Leads every full benchmark: IFBench 78.94%, GPQA-D 71.72%, SciCode 34.07% (95,719 vs 161,198 TFLOPs).",
           evolve: "Freeze Dory1.0-4B K=2 geodesic + last-loop KV program with zero LLM calls at test time.",
           structBadge: "K=2 + Converged KV",
           dynBadge: "Bounded Geodesic (S^d)",
-          ctrlBadge: "1.65\u00d7 wall / 1.68\u00d7 FLOPs",
+          ctrlBadge: "1.68\u00d7 FLOPs / 1.65\u00d7 wall",
           frozen: true,
           codeDiff: [],
           code: [
-            "# FROZEN DEPLOYMENT (Beats Native K=4 @ 1.65x Wall Speedup)",
-            "# Full avg: 61.58% | Held-out avg: 62.50% (GPQA-D +1.74 pp)",
+            "# FROZEN DEPLOYMENT (Beats Native K=4 @ 1.68x FLOPs / 1.65x Wall)",
+            "# Full avg: 61.58% vs 61.18% (K=4) and 60.92% (K=2)",
             "def dory_elp_frozen(h, kv_cache):",
             "  h = prelude_blocks(h)",
             "  h1 = recurrent_core(h, kv_cache, write_kv=False)",
@@ -1076,7 +1076,7 @@
         cosTxt.textContent = "Raw prediction cos(D_loop, D_ref) = 0.995";
 
         const bars = [
-          { label: "Lag-1 reuse err", text: "0.56\u20130.63 \u2713", color: "#0f766e", wMax: 66 },
+          { label: "Lag-1 reuse err", text: "0.56\u20130.73 \u2713", color: "#0f766e", wMax: 66 },
           { label: "Lag-2 reuse err", text: "0.86\u20131.10 \u2717", color: "#64748b", wMax: 108 },
           { label: "Linear extrap.", text: "0.84\u20131.35 \u2717", color: "#be123c", wMax: 132 }
         ];
@@ -1134,15 +1134,15 @@
         // Looped-DiT Probe Bars sub-group
         const probeBarsG = svgEl("g", { opacity: "0" }, vecSvg);
         const pTitle = svgEl("text", { x: 346, y: 88, fill: "#00508f", "font-size": "9.6", "font-weight": "700" }, probeBarsG);
-        pTitle.textContent = "R0 Trajectory Probes (64 prompts \u00b7 parity OK)";
+        pTitle.textContent = "R0 Trajectory Probes (16 anchors \u00b7 parity OK)";
         svgEl("rect", { x: 346, y: 97, width: 230, height: 22, rx: 5, fill: "#eff6ff", stroke: "#93c5fd" }, probeBarsG);
         const cosTxt = svgEl("text", { x: 461, y: 111.5, "text-anchor": "middle", fill: "#00508f", "font-size": "9.2", "font-weight": "700" }, probeBarsG);
-        cosTxt.textContent = "h4\u2212h2 cosine = 0.9989..0.9997 across t";
+        cosTxt.textContent = "h4\u2212h2 cosine > 0.997 beyond t = 0.10";
 
         const bars = [
           { label: "Early curvature (t=0.02)", text: "0.836 (Warp!)", color: "#0076c6", wMax: 120 },
-          { label: "Step residual cosine", text: "0.999+ \u2713", color: "#0f766e", wMax: 138 },
-          { label: "CFG diff rel. var (t=0.9)", text: "0.735 \u2717", color: "#be123c", wMax: 108 }
+          { label: "Step residual cosine", text: ">0.997 \u2713", color: "#0f766e", wMax: 138 },
+          { label: "CFG diff rel. variation", text: "0.53\u20130.74 \u2717", color: "#be123c", wMax: 108 }
         ];
         const probeBarNodes = [];
         bars.forEach((b, i) => {
@@ -1603,7 +1603,7 @@
           dynVec.rightFooterBadge.setAttribute("stroke", act.frozen ? "#10b981" : "#f9d5e3");
           dynVec.rightFooterText.setAttribute("fill", act.frozen ? "#047857" : "#a7144a");
           dynVec.rightFooterText.textContent = act.id === "r0"
-            ? "Anchor Cost: 72.46 TFLOPs"
+            ? "Anchor Cost: 87.62 TFLOPs"
             : (isStrided ? "Full: 60.54% GenEval | 19.56 TF" : "Compressing 25 \u2192 15 steps (K=2)");
         }
       } else if (sc.id === "looped") {
@@ -1655,15 +1655,15 @@
             dynVec.loopSumF.textContent = "Uniform K=4 wastes passes on flat regions";
           } else {
             dynVec.loopSumT.textContent = "Co-Designed Adaptive Stride & Extrap.";
-            dynVec.loopSumM.textContent = "Speed (14s, 48p): 7.86\u00d7 Wall (+4.21 pp)";
+            dynVec.loopSumM.textContent = "Speed (14s, 48p): 7.86\u00d7 Wall (+4.07 pp)";
             dynVec.loopSumB.textContent = "Balanced (20s, 68p): 5.53\u00d7 > 100s Ref";
-            dynVec.loopSumF.textContent = "84.92% vs 84.43% held-out GenEval (32\u00d7H100)";
+            dynVec.loopSumF.textContent = "85.03% vs 84.65% full GenEval (32\u00d7H100)";
           }
           dynVec.rightFooterBadge.setAttribute("fill", act.frozen ? "#ecfdf5" : "#f8fafc");
           dynVec.rightFooterBadge.setAttribute("stroke", act.frozen ? "#10b981" : "#cbd5e1");
           dynVec.rightFooterText.setAttribute("fill", act.frozen ? "#047857" : "#334155");
           dynVec.rightFooterText.textContent = isAdaptive
-            ? "Beat Schedule-Only by +1.32 pp @ 6.80 TF"
+            ? "Full: 83.43% vs 82.44% Sched.-Only @ 6.80 TF"
             : "Looped-DiT-B32 Benchmark";
         }
       } else if (sc.id === "video") {
@@ -1695,7 +1695,7 @@
         if (!useLoop) {
           dynVec.kvStatusTxt.setAttribute("fill", act.id === "v_native" ? "#be123c" : "#00508f");
           dynVec.kvStatusTxt.textContent = act.id === "v_native" ? "Immediate KV Write (Drifts)" : "Scoping B11\u201318 & KV Contract";
-          dynVec.kvSubTxt.textContent = act.id === "v_native" ? "Held-out LPIPS: 0.3907 (48/100 tail)" : "Unscoped N=20 overfits (0.402) vs Fixed 0.198";
+          dynVec.kvSubTxt.textContent = act.id === "v_native" ? "All-100 LPIPS: 0.3852 (48/100 tail)" : "Avoid B1/B29 endpoints; defer KV to final pass";
         } else if (activePass === 5) {
           dynVec.kvStatusTxt.setAttribute("fill", "#047857");
           dynVec.kvStatusTxt.textContent = "r=5: COMMIT CLEAN KV TO CACHE \u2713";
@@ -1709,7 +1709,7 @@
         dynVec.rightFooterBadge.setAttribute("stroke", act.frozen ? "#10b981" : "#cbd5e1");
         dynVec.rightFooterText.setAttribute("fill", act.frozen ? "#047857" : "#334155");
         dynVec.rightFooterText.textContent = useLoop
-          ? "Held-out LPIPS: 0.3907 \u2192 0.1577 (\u221259.6%)"
+          ? "All-100 LPIPS: 0.3852 \u2192 0.1492 (\u221261.3%)"
           : "RememBench 16s Departure \u2192 Revisit";
       } else {
         const useGeo = act.id === "d_evolve" || act.id === "d_freeze";
@@ -1745,14 +1745,14 @@
         dynVec.doryKvNote.setAttribute("fill", act.frozen ? "#047857" : (useGeo ? "#00508f" : "#64748b"));
         dynVec.doryKvNote.textContent = act.id === "d_freeze"
           ? "Last-loop KV commits converged state across decode"
-          : (act.id === "d_evolve" ? "Per-loop KV already beats K=4 (62.09% @ 1.72\u00d7)" : "Naive K=4 spends 161,198 TF for +0.05 pp");
+          : (act.id === "d_evolve" ? "Per-loop KV already beats K=4 (61.45% @ 1.69\u00d7)" : "Naive K=4 spends 161,198 TF (61.18% full)");
 
         dynVec.rightFooterBadge.setAttribute("fill", act.frozen ? "#ecfdf5" : "#f8fafc");
         dynVec.rightFooterBadge.setAttribute("stroke", act.frozen ? "#10b981" : "#cbd5e1");
         dynVec.rightFooterText.setAttribute("fill", act.frozen ? "#047857" : "#334155");
         dynVec.rightFooterText.textContent = useGeo
-          ? "GPQA-D Held-out: +1.74 pp (72.31% vs 70.57%)"
-          : "IFBench + GPQA-D + SciCode (80% Held-out)";
+          ? "GPQA-D Full: 71.72% vs 70.39% (K=2) / 71.02% (K=4)"
+          : "IFBench + GPQA-D + SciCode (Full 8-Repeat Avg)";
       }
 
       // 3. Synchronize Metric Timeline SVG Playhead + Partial Progress Line

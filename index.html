@@ -7,7 +7,7 @@
   <meta name="description" content="ELP lets an LLM agent search over executable loop programs for frozen transformers, improving quality-compute trade-offs across image, video, and text models without weight updates." />
   <link rel="icon" href="assets/figures/loop-dna.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://vibe-hust.github.io/elp_page/" />
-  <link rel="stylesheet" href="styles.css?v=20261128b" />
+  <link rel="stylesheet" href="styles.css?v=20261129" />
 </head>
 <body id="top">
   <header class="topbar">
@@ -43,7 +43,7 @@
           <li><a href="https://taohu.me/" target="_blank" rel="noopener">Vincent Tao Hu</a><sup>1</sup></li>
         </ul>
         <p class="hero-affil">
-          <span><sup>1</sup>Huazhong University of Science and Technology</span>
+          <span><sup>1</sup>School of Software Engineering, Huazhong University of Science and Technology</span>
           <span><sup>2</sup>CWI</span>
           <span><sup>3</sup>University of Trento</span>
         </p>
@@ -78,9 +78,12 @@
     </div>
   </section>
 
-  <!-- Headline numbers -->
+  <!-- TL;DR & Headline numbers -->
   <section class="section section-tldr" id="tldr">
     <div class="container narrow">
+      <p class="tldr">
+        <strong>TL;DR.</strong> Given a frozen pretrained transformer, <strong>ELP</strong> lets an LLM use read-only diagnostics offline to evolve executable loop programs&mdash;deciding <em>which</em> blocks repeat, <em>how</em> states update, and <em>when</em> work is reused&mdash;then freezes the program for deployment with zero weight updates or search-LLM calls.
+      </p>
       <div class="stats">
         <div class="stat">
           <div class="stat-val">5.19&times;</div>
@@ -284,7 +287,7 @@
     </div>
   </div>
 
-  <script src="method_anim.js?v=20261128"></script>
-  <script src="app.js?v=20261128c"></script>
+  <script src="method_anim.js?v=20261129"></script>
+  <script src="app.js?v=20261129"></script>
 </body>
 </html>
