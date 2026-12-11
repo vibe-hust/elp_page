@@ -1,6 +1,6 @@
 # ELP project website
 
-[Live website](https://vibe-hust.github.io/elp_page/) · [Research code](https://github.com/vibe-hust/elp_code)
+[Project page and code](https://hulab.page/elp_page/)
 
 This repository hosts the complete public ELP project page, including its
 images, videos, scripts, stylesheets, and any accompanying documents.
@@ -16,4 +16,3 @@ The previous URL, https://vibe-hust.github.io/elp/, redirects to this site.
 ## Source
 
 Migrated from the already-public [ELP website folder](https://github.com/vibe-hust/vibe-hust.github.io/tree/6646b9dfbe049ca94fc976b397153726c1306ec1/elp).
-Research code remains in [`vibe-hust/elp_code`](https://github.com/vibe-hust/elp_code).
